@@ -17,18 +17,24 @@ public class ProductService
         this.productRepository = productRepository;
     }
 
-    public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
+    public List<Product> search(
+            Integer categoryId,
+            BigDecimal minPrice,
+            BigDecimal maxPrice,
+            String subCategory)
     {
         List<Product> products = categoryId != null
                 ? productRepository.findByCategoryId(categoryId)
                 : productRepository.findAll();
 
         return products.stream()
-                       .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
-                       .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
-                       .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .filter(Product::isFeatured)
-                       .toList();
+                .filter(p -> minPrice == null ||
+                        p.getPrice().compareTo(minPrice) >= 0)
+                .filter(p -> maxPrice == null ||
+                        p.getPrice().compareTo(maxPrice) <= 0)
+                .filter(p -> subCategory == null ||
+                        subCategory.equalsIgnoreCase(p.getSubCategory()))
+                .toList();
     }
 
     public List<Product> listByCategoryId(int categoryId)
@@ -50,6 +56,7 @@ public class ProductService
     public Product update(int productId, Product product)
     {
         Product existing = productRepository.findById(productId).orElseThrow();
+
         existing.setName(product.getName());
         existing.setPrice(product.getPrice());
         existing.setCategoryId(product.getCategoryId());
@@ -57,6 +64,7 @@ public class ProductService
         existing.setSubCategory(product.getSubCategory());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
+
         return productRepository.save(existing);
     }
 
