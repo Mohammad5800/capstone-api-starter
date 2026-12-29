@@ -24,3 +24,14 @@ public class OrderService
     private final OrderLineItemRepository orderLineItemRepository;
     private final ShoppingCartService shoppingCartService;
     private final ProfileService profileService;
+    public OrderService(
+            OrderRepository orderRepository,
+            OrderLineItemRepository orderLineItemRepository,
+            ShoppingCartService shoppingCartService,
+            ProfileService profileService)
+    {
+        this.orderRepository = orderRepository;
+        this.orderLineItemRepository = orderLineItemRepository;
+        this.shoppingCartService = shoppingCartService;
+        this.profileService = profileService;
+    }
