@@ -35,3 +35,11 @@ public class OrdersController
         String userName = principal.getName();
 
         User user = userService.getByUserName(userName);
+
+        Order order = orderService.checkout(user.getId());
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(order);
+    }
+}
