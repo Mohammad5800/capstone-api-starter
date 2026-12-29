@@ -20,3 +20,11 @@ public class OrdersController
 {
     private final OrderService orderService;
     private final UserService userService;
+
+    public OrdersController(
+            OrderService orderService,
+            UserService userService)
+    {
+        this.orderService = orderService;
+        this.userService = userService;
+    }
