@@ -25,3 +25,37 @@ public class OrderLineItem
 
     @Column(name = "discount")
     private BigDecimal discount = BigDecimal.ZERO;
+    public OrderLineItem()
+    {
+    }
+
+    public int getOrderLineItemId()
+    {
+        return orderLineItemId;
+    }
+
+    public void setOrderLineItemId(int orderLineItemId)
+    {
+        this.orderLineItemId = orderLineItemId;
+    }
+
+    public int getOrderId()
+    {
+        return orderId;
+    }
+
+    public void setOrderId(int orderId)
+    {
+        this.orderId = orderId;
+    }
+
+    public int getProductId()
+    {
+        return productId;
+    }
+
+    public void setProductId(int productId)
+    {
+        this.productId = productId;
+    }
+
