@@ -28,3 +28,10 @@ public class OrdersController
         this.orderService = orderService;
         this.userService = userService;
     }
+
+    @PostMapping
+    public ResponseEntity<Order> checkout(Principal principal)
+    {
+        String userName = principal.getName();
+
+        User user = userService.getByUserName(userName);
