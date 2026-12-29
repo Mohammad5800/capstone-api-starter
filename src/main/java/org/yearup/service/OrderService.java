@@ -35,3 +35,37 @@ public class OrderService
         this.shoppingCartService = shoppingCartService;
         this.profileService = profileService;
     }
+    @Transactional
+    public Order checkout(int userId)
+    {
+        ShoppingCart cart = shoppingCartService.getByUserId(userId);
+
+        if (cart.getItems().isEmpty())
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Cannot checkout with an empty cart"
+            );
+        }
+
+        Profile profile = profileService.getByUserId(userId);
+
+        if (profile == null)
+        {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "User profile not found"
+            );
+        }
+
+        Order order = new Order();
+
+        order.setUserId(userId);
+        order.setDate(LocalDateTime.now());
+        order.setAddress(profile.getAddress());
+        order.setCity(profile.getCity());
+        order.setState(profile.getState());
+        order.setZip(profile.getZip());
+        order.setShippingAmount(BigDecimal.ZERO);
+
+        Order savedOrder = orderRepository.save(order);
