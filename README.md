@@ -198,7 +198,7 @@ Author
 
 Mohammad Tayeb
 
-Year Up United | Java Focus Academy
+Year Up United |
 
 GitHub Profile: Mohammad5800
 
@@ -206,4 +206,4 @@ Acknowledgments
 
 Thank you to my instructors and classmates for their guidance and feedback throughout this project.
 
-Thank you to Year Up United and the Java Focus Academy for providing the opportunity to strengthen my software development skills.
+Thank you to Year Up United and the Academy for providing the opportunity to strengthen my software development skills.
